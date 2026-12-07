@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any, Callable, Generator, Optional
 
 import backoff
@@ -110,6 +111,9 @@ class RilletStream(RESTStream):
         Returns:
             A dictionary of URL query parameters.
         """
+        # Test-only recovery branch: preserve a running sync through the
+        # executor's 15-minute partial-save interval.
+        time.sleep(5)
         params: dict[str, Any] = {}
         if self.page_size:
             params["limit"] = self.page_size
