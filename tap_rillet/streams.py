@@ -15,7 +15,7 @@ from tap_rillet.schema_helpers import (
     _bill_exchange_rate,
     _bill_item,
     _contract_item,
-    _customer_address,
+    _address,
     _customer_email,
     _discount,
     _external_reference,
@@ -162,12 +162,14 @@ class SubsidiariesStream(RilletStream):
     path = "/subsidiaries"
     records_jsonpath = "$.subsidiaries[*]"
     primary_keys = ["id"]
+    api_version = "4"
     schema = th.PropertiesList(
         th.Property("id", th.StringType),
         th.Property("currency", th.StringType),
         th.Property("timezone", th.StringType),
         th.Property("trade_name", th.StringType),
         th.Property("type", th.StringType),
+        th.Property("address", _address),
     ).to_dict()
 
 
@@ -438,8 +440,8 @@ class CustomersStream(RilletStream):
         th.Property("id", th.StringType, description="Customer identifier"),
         th.Property("name", th.StringType),
         th.Property("name_on_invoice", th.StringType),
-        th.Property("address", _customer_address),
-        th.Property("shipping_address", _customer_address),
+        th.Property("address", _address),
+        th.Property("shipping_address", _address),
         th.Property("emails", th.ArrayType(_customer_email)),
         th.Property("external_references", th.ArrayType(_external_reference)),
         th.Property("payment_terms", th.IntegerType),
