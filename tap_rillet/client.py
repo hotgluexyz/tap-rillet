@@ -62,8 +62,9 @@ class RilletStream(RESTStream):
         Returns:
             A dictionary of HTTP headers.
         """
+        api_version = self.api_version if hasattr(self, 'api_version') else self.config.get("api_version")
         return {
-            "X-Rillet-API-Version": self.config.get("api_version"),
+            "X-Rillet-API-Version": api_version,
             "Accept": "application/json",
             "Content-Type": "application/json",
         }

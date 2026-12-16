@@ -214,7 +214,7 @@ _usage_configuration = th.ObjectType(
     th.Property("contract_level_minimum_commitment", _usage_commitment),
 )
 
-_customer_address = th.ObjectType(
+_address = th.ObjectType(
     th.Property("line1", th.StringType),
     th.Property("line2", th.StringType),
     th.Property("city", th.StringType),
