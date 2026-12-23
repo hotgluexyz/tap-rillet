@@ -25,6 +25,7 @@ from tap_rillet.streams import (
     ContractItemsStream,
     ProductsStream,
     CustomersStream,
+    InvoicePaymentsStream,
 )
 
 STREAM_TYPES = [
@@ -42,6 +43,7 @@ STREAM_TYPES = [
     ProductsStream,
     CustomersStream,
     BankAccountsStream,
+    InvoicePaymentsStream,
 ]
 
 

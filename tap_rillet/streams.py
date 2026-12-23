@@ -477,3 +477,34 @@ class BankAccountsStream(RilletStream):
         th.Property("status", th.StringType),
     ).to_dict()
 
+
+
+class InvoicePaymentsStream(RilletStream):
+    """Stream for payments recorded against invoices (``/invoice-payments``, API v4)."""
+
+    name = "invoice_payments"
+    path = "/invoice-payments"
+    records_jsonpath = "$.payments[*]"
+    primary_keys = ["id"]
+    replication_key = "updated_at"
+    api_version = "4"
+
+    schema = th.PropertiesList(
+        th.Property("id", th.StringType),
+        th.Property("status", th.StringType, description="SUCCESSFUL, FAILED or UNCLEARED"),
+        th.Property("invoice_id", th.StringType),
+        th.Property(
+            "amount",
+            th.ObjectType(
+                th.Property("amount", th.StringType),
+                th.Property("currency", th.StringType),
+            ),
+        ),
+        th.Property("date", th.DateType),
+        th.Property("account_code", th.StringType),
+        th.Property(
+            "updated_at",
+            th.DateTimeType,
+            description="Incremental replication cursor",
+        ),
+    ).to_dict()
